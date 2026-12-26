@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "command": {
+      "type": "string",
+      "description": "vscreen 命令行后面的部分，例如 guide、launch 设置、act \"tap 搜索; type 耳机; key enter\"、act、status、help all、collect --pages 10"
+    },
+    "session": {
+      "type": "string",
+      "description": "会话名（可选，默认 aicode）：一个副屏同一时间只属于一个会话"
+    }
+  },
+  "required": ["command"]
+}

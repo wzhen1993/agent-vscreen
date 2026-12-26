@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "token": {
+      "type": "string",
+      "description": "Agent-VScreen 的令牌（用户在 App 的 接入 › 新建接入 里生成后发给你）"
+    },
+    "base_url": {
+      "type": "string",
+      "description": "Agent-VScreen 地址（可选），默认 http://127.0.0.1:18765；在别的设备上时填它的 Tailscale 地址"
+    }
+  }
+}

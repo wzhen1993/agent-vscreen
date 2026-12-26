@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent-VScreen 后台操作</title>
+  <link rel="stylesheet" href="/__aicode/theme.css">
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; padding: 16px; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.55; }
+    main { max-width: 720px; margin: 0 auto; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    .muted { opacity: .72; font-size: 13px; }
+    .card { border: 1px solid rgba(128,128,128,.28); border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+    label { display: block; font-size: 13px; margin: 10px 0 4px; opacity: .85; }
+    input[type=text], input[type=password], textarea {
+      width: 100%; box-sizing: border-box; padding: 9px 10px; border-radius: 8px;
+      border: 1px solid rgba(128,128,128,.4); background: transparent; color: inherit; font: inherit;
+    }
+    textarea { min-height: 64px; resize: vertical; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    button { padding: 9px 14px; border: 0; border-radius: 8px; cursor: pointer; font: inherit; }
+    button.primary { background: #2563eb; color: #fff; }
+    button.ghost { background: rgba(128,128,128,.2); color: inherit; }
+    button:disabled { opacity: .55; cursor: default; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: rgba(128,128,128,.14); padding: 10px; border-radius: 8px; max-height: 320px; overflow: auto; font-size: 13px; }
+    .previews { display: flex; gap: 8px; flex-wrap: wrap; }
+    .previews img { max-height: 220px; border-radius: 8px; border: 1px solid rgba(128,128,128,.3); }
+    .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; background: rgba(128,128,128,.2); margin-left: 6px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Agent-VScreen 后台操作</h1>
+    <p class="muted">在不可见的副屏上打开、查看和操作手机应用。需要手机上已安装 Agent-VScreen App，并用 Shizuku 启动其服务。</p>
+
+    <div class="card">
+      <div><strong>连接设置</strong><span id="statePill" class="pill">读取中…</span></div>
+      <label for="token">令牌 VSCREEN_TOKEN</label>
+      <input id="token" type="password" placeholder="avs_xxxx_yyyy（在 Agent-VScreen › 接入 › 新建接入 里生成）" autocomplete="off" spellcheck="false">
+      <label for="base_url">地址 VSCREEN_URL</label>
+      <input id="base_url" type="text" placeholder="http://127.0.0.1:18765（默认；在别的手机上时填其 Tailscale 地址）" autocomplete="off" spellcheck="false">
+      <div class="row">
+        <button id="save" class="primary">保存并测试连接</button>
+        <button id="clearToken" class="ghost">清除令牌</button>
+      </div>
+      <pre id="saveOut" hidden></pre>
+    </div>
+
+    <div class="card">
+      <div><strong>调试命令</strong></div>
+      <label for="cmd">vscreen command</label>
+      <textarea id="cmd" placeholder="status 或 guide，或 launch 设置……">status</textarea>
+      <div class="row">
+        <button id="run" class="primary">执行</button>
+      </div>
+      <pre id="runOut" hidden></pre>
+      <div id="previews" class="previews"></div>
+    </div>
+
+    <p class="muted">令牌保存在插件私有数据目录（config.json，权限 0600）并同步写入宿主加密存储 host.secrets；不要把它发到公开场合。</p>
+  </main>
+  <script src="/__aicode/aicode.js"></script>
+  <script src="./assets/config.js"></script>
+</body>
+</html>

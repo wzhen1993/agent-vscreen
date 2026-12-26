@@ -1,0 +1,61 @@
+{
+  "manifestVersion": 1,
+  "id": "kilon.agent-vscreen",
+  "name": {
+    "default": "Agent-VScreen Background Operation",
+    "zh-CN": "Agent-VScreen 后台操作"
+  },
+  "version": "1.4.1",
+  "publisher": "kilon",
+  "repository": "https://github.com/wzhen1993/agent-vscreen",
+  "description": {
+    "default": "Operate apps on an invisible background screen (tap, swipe, type, screenshot, watch) without taking over the main screen. Requires the Agent-VScreen app with Shizuku.",
+    "zh-CN": "让 AI 在不可见的后台副屏上打开、查看和操作手机应用（点、滑、输入、截图、盯守），不占用主屏。需安装 Agent-VScreen App 并用 Shizuku 运行服务。"
+  },
+  "license": "MIT",
+  "icon": "icons/icon.png",
+  "engines": {
+    "pluginApi": "^1.0.0"
+  },
+  "runtime": {
+    "type": "javascript",
+    "entry": "dist/main.js"
+  },
+  "configPage": "pages/config.html",
+  "contributes": {
+    "skills": [
+      {
+        "id": "vscreen-guide",
+        "file": "skills/vscreen/SKILL.md"
+      }
+    ],
+    "tools": [
+      {
+        "id": "vscreen",
+        "title": {
+          "default": "Agent-VScreen",
+          "zh-CN": "副屏操作 (vscreen)"
+        },
+        "description": {
+          "default": "Operate phone apps on the background screen. command is what follows vscreen on the command line, e.g. guide, launch Settings, act \"tap Search; type headphones; key enter\", act, status, help all. Returns text and screenshots, plus code and next when it did not succeed. Pass screenshot paths to viewImage.",
+          "zh-CN": "在副屏上操作手机应用。command 写 vscreen 命令行后面的部分，例如 guide、launch 设置、act \"tap 搜索; type 耳机; key enter\"、act、status、help all。返回文字和截图，没做成时附 code 和 next。 返回中 [图N] 后的本地 .jpg 路径可用 viewImage 工具查看截图。每次任务开头建议先 command=\"guide\"。"
+        },
+        "inputSchema": "schemas/vscreen.input.json",
+        "handler": "tools.vscreen"
+      },
+      {
+        "id": "vscreen_configure",
+        "title": {
+          "default": "Configure Agent-VScreen",
+          "zh-CN": "配置 Agent-VScreen 令牌"
+        },
+        "description": {
+          "default": "Save Agent-VScreen token and base URL, then test the connection.",
+          "zh-CN": "保存 Agent-VScreen 的令牌和地址（保存在插件私有配置与加密存储中），并检测能否连上。"
+        },
+        "inputSchema": "schemas/vscreen_configure.input.json",
+        "handler": "tools.vscreen_configure"
+      }
+    ]
+  }
+}
